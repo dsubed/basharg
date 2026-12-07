@@ -12,8 +12,8 @@ Source `basharg` from your script, declare the arguments, and parse `"$@"`:
 
 source /usr/local/bin/basharg
 
-basharg.add_argument "-t" "--test" "default-value"
-basharg.add_argument "-v" "--verbose"
+basharg.add_argument "-t" "--test" "Description text" "true"
+basharg.add_argument "-v" "--verbose" "Make me chatty"
 basharg.add_positional_argument "username" true
 basharg.add_positional_argument "password"
 
@@ -32,11 +32,15 @@ $ ./example.sh --test custom-value alice secret
 
 ## API
 
-### `basharg.add_argument short_name long_name [default]`
+### `basharg.add_argument short_name long_name [description] [value]`
 
-Registers an option. The third argument is optional:
+Registers an option. 
 
-- When supplied, the option takes a value and uses it as its default.
+The third argument is the description text for help:
+
+The forth argument is a boolean to mark that a value is suppose to be supplied
+
+- When supplied, the option takes a value 
 - When omitted, the option is a boolean flag. A present flag is represented by
   `true` internally.
 

@@ -18,7 +18,7 @@ basharg.add_argument() {
 	basharg_option_names["$short_name"]=$long_name
 	basharg_option_names["$long_name"]=$long_name
 	basharg_option_short_names["$long_name"]=$short_name
-	basharg_option_takes_value["$long_name"]=$([[ $# -ge 3 ]] && echo true || echo false)
+	basharg_option_takes_value["$long_name"]=$([[ $# -ge 4 ]] && echo true || echo false)
 	basharg_option_descriptions["$long_name"]=$description
 }
 
@@ -138,5 +138,8 @@ basharg.print_arguments() {
 
 basharg.get_argument_value() {
 	local argument_name=$1
+	if [[ ${#argument_name} -eq 2 ]]; then
+		argument_name=${basharg_option_names["$argument_name"]}
+	fi
 	echo "${basharg_option_values[$argument_name]}"
 }

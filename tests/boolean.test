@@ -1,0 +1,15 @@
+#!/bin/bash
+
+
+# Run tests
+boolean_test () {
+
+    RESULT=$(bash boolean.sh -v "username_value" "some_value")
+    check_last_command 0
+    assert_equal "Test 1" "Verbose: \"true\" :username: \"username_value\" password: \"some_value\"" "$RESULT"
+    assert_not_equal "Test 2" "kalle" "$RESULT"
+    color_block purple "$RESULT"
+}
+
+
+
